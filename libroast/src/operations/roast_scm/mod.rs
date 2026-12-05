@@ -162,6 +162,7 @@ pub struct ChangelogDetails
     pub describe_string: String,
     pub commit_hash: String,
     pub tag_or_version: String,
+    pub match_tag: Option<String>,
     pub offset_since_current_commit: u32,
 }
 
@@ -861,6 +862,12 @@ fn rewrite_version_or_revision_from_changelog_details(
 ) -> io::Result<String>
 {
     let mut stub_format = String::new();
+    let to_rename_version = if !changelog_details.tag_or_version.trim().is_empty() {
+
+
+    } else {
+        changelog_details.tag_or_version
+    };
     if !changelog_details.tag_or_version.trim().is_empty()
     {
         if let Some(versionrewriteregex) = &roast_scm_args.versionrewriteregex

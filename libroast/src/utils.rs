@@ -207,13 +207,13 @@ fn match_tag_names_by_re(
         repository.tag_delete(&describe_string);
     }
     if tag_candidates.is_empty() {
-        return Err(io::Error::new(io::ErrorKind::NotFound, "no tag names to describe"));
+        Err(io::Error::new(io::ErrorKind::NotFound, "no tag names to describe"))
     } else {
         // NOTE: add back the tags cause whatever
         tag_candidates
             .iter()
             .map(|tag_candidate| repository.tag_lightweight(tag_candidate, object, true));
-        return Ok(tag_candidates);
+        Ok(tag_candidates)
     }
 }
 

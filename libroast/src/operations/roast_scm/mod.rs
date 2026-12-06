@@ -918,11 +918,13 @@ pub fn roast_scm_opts(
         info!("⛓️🔥 Starting Roast SCM!");
         debug!(?roast_scm_args);
         let workdir = if let Some(workdir) = custom_workdir {
+            // NOTE: remember to clean this up regardless
             workdir
         } else {
-            let tmp_workdir = tempfile::TempDir::new()?;
+            let mut tmp_workdir = tempfile::TempDir::new()?;
             if !roast_scm_args.is_temporary {
-                tmp_workdir.keep()
+                tmp_workdir.disable_cleanup(true);
+                tmp_workdir.path().to_owned()
             } else {
                 tmp_workdir.path().to_owned()
             }
@@ -1024,6 +1026,9 @@ pub fn roast_scm_opts(
                     );
                     Ok(Some(workdir.to_path_buf()))
                 } else {
+                    if workdir.exists() && workdir.is_dir() {
+                        std::fs::remove_dir_all(workdir)?;
+                    }
                     Ok(None)
                 }
             })

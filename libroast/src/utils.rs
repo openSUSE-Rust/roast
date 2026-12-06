@@ -186,7 +186,7 @@ pub fn process_globs(src: &Path) -> io::Result<PathBuf> {
 }
 
 pub fn find_unmatching_tags(
-    local_repository: &mut Repository,
+    local_repository: &Repository,
     pattern: &str,
 ) -> io::Result<Vec<String>> {
     let re = Regex::new(pattern).map_err(|err| {
@@ -204,7 +204,7 @@ pub fn find_unmatching_tags(
     Ok(tag_matches)
 }
 
-pub fn remove_unmatching_tags(local_repository: &mut Repository, pattern: &str) -> io::Result<()> {
+pub fn remove_unmatching_tags(local_repository: &Repository, pattern: &str) -> io::Result<()> {
     let to_remove_tags = find_unmatching_tags(local_repository, pattern)?;
     to_remove_tags.iter().try_for_each(|tag| -> io::Result<()> {
         local_repository.tag_delete(tag).map_err(|err| {

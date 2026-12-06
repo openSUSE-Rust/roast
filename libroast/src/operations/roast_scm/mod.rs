@@ -955,7 +955,7 @@ pub fn roast_scm_opts(
             git_url,
             &workdir,
             revision,
-            roast_scm_args.match_tag,
+            roast_scm_args.match_tag.clone(),
             roast_scm_args.depth,
         )?;
 

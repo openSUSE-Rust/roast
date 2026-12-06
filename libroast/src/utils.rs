@@ -9,7 +9,7 @@ use crate::{
     common::{Compression, SupportedFormat, UnsupportedFormat},
     consts::{BZ2_MIME, GZ_MIME, SUPPORTED_MIME_TYPES, TAR_MIME, XZ_MIME, ZST_MIME},
 };
-use git2::{Object};
+use git2::Object;
 use glob::glob;
 use rayon::prelude::*;
 use std::{
@@ -204,15 +204,22 @@ fn match_tag_names_by_re(
             io::Error::other(err)
         })?;
         tag_candidates.push(describe_string.clone());
-        repository.tag_delete(&describe_string);
+        repository.tag_delete(&describe_string).map_err(|err| {
+            error!(?err);
+            io::Error::other(err)
+        })?;
     }
     if tag_candidates.is_empty() {
         Err(io::Error::new(io::ErrorKind::NotFound, "no tag names to describe"))
     } else {
         // NOTE: add back the tags cause whatever
-        tag_candidates
-            .iter()
-            .map(|tag_candidate| repository.tag_lightweight(tag_candidate, object, true));
+        tag_candidates.iter().try_for_each(|candidate| {
+            repository.tag_lightweight(candidate, object, true).map_err(|err| {
+                error!(?err);
+                io::Error::other(err)
+            })?;
+            Ok::<(), io::Error>(())
+        })?;
         Ok(tag_candidates)
     }
 }

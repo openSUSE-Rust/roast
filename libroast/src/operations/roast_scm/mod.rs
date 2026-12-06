@@ -172,7 +172,7 @@ fn git_clone2(
     url: &str,
     local_clone_dir: &Path,
     revision: &str,
-    match_tag: Option<String>,
+    match_tag: Option<&String>,
     depth: i32,
 ) -> io::Result<ChangelogDetails> {
     let mut fetch_options = FetchOptions::new();
@@ -285,7 +285,7 @@ fn git_clone2(
         io::Error::other(err.to_string())
     })?;
 
-    changelog_details_generate(&mut local_repository, &resulting_git_object, match_tag.clone())
+    changelog_details_generate(&mut local_repository, &resulting_git_object, match_tag)
 }
 
 fn update_submodule(local_repository: &Repository, subm: &mut Submodule) -> io::Result<()> {
@@ -507,7 +507,7 @@ fn get_number_of_changes_from_describe_string(describe_string: &str) -> io::Resu
 fn changelog_details_generate(
     local_repository: &mut Repository,
     git_object: &Object,
-    match_tag: Option<String>,
+    match_tag: Option<&String>,
 ) -> io::Result<ChangelogDetails> {
     let mut bulk_commit_message = String::new();
     let mut tag_or_version: String = String::new();
@@ -516,7 +516,7 @@ fn changelog_details_generate(
     let roast_info_path = std::env::current_dir()?.join("roast_scm.info");
 
     let _describe_string = match match_tag {
-        Some(needle) => utils::match_tag(local_repository, &needle, git_object).unwrap_or_default(),
+        Some(needle) => utils::match_tag(local_repository, needle, git_object).unwrap_or_default(),
         None => String::new(),
     };
     let commit_from_roast_info = get_commit_from_roast_info(local_repository, &roast_info_path)?;
@@ -1064,7 +1064,7 @@ pub fn roast_scm_opts(
             git_url,
             &workdir,
             revision,
-            roast_scm_args.match_tag.clone(),
+            roast_scm_args.match_tag.clone().as_ref(),
             roast_scm_args.depth,
         )?;
 

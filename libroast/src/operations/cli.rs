@@ -2,43 +2,20 @@
 //! Also useful for just anything else not CLI.
 
 use crate::common::Compression;
-use clap::{
-    Command,
-    Parser,
-    Subcommand,
-};
-use clap_complete::{
-    Generator,
-    Shell,
-    generate,
-};
-use std::{
-    io,
-    path::PathBuf,
-};
+use clap::{Command, Parser, Subcommand};
+use clap_complete::{Generator, Shell, generate};
+use std::{io, path::PathBuf};
 #[allow(unused_imports)]
-use tracing::{
-    Level,
-    debug,
-    error,
-    info,
-    trace,
-    warn,
-};
+use tracing::{Level, debug, error, info, trace, warn};
 
-pub(crate) fn print_completions<G: Generator>(generator: G, cmd: &mut Command)
-{
+pub(crate) fn print_completions<G: Generator>(generator: G, cmd: &mut Command) {
     generate(generator, cmd, cmd.get_name().to_string(), &mut io::stdout());
 }
 
 #[derive(Debug, Subcommand)]
-pub enum Subcommands
-{
+pub enum Subcommands {
     #[command(about = "Generate shell completions")]
-    GenerateCompletionsFor
-    {
-        shell: Shell
-    },
+    GenerateCompletionsFor { shell: Shell },
 }
 
 #[derive(Debug, Parser)]
@@ -53,8 +30,7 @@ pub enum Subcommands
                      <contact@uncomfyhalomacro.pl>.",
     version
 )]
-pub struct RoastArgs
-{
+pub struct RoastArgs {
     #[arg(
         long,
         short = 't',
@@ -143,8 +119,7 @@ pub struct RoastArgs
                      <contact@uncomfyhalomacro.pl>.",
     version
 )]
-pub struct RawArgs
-{
+pub struct RawArgs {
     #[arg(
         long,
         short = 't',
@@ -171,8 +146,7 @@ pub struct RawArgs
                      <contact@uncomfyhalomacro.pl>.",
     version
 )]
-pub struct RecomprizzArgs
-{
+pub struct RecomprizzArgs {
     #[arg(
         long,
         short = 't',
@@ -267,8 +241,7 @@ pub struct RecomprizzArgs
                      <contact@uncomfyhalomacro.pl>.",
     version
 )]
-pub struct RoastScmArgs
-{
+pub struct RoastScmArgs {
     #[arg(long, requires_if("true", "changesauthor"), short = 'C', action = clap::ArgAction::Set, default_value_t = false, help = "Whether to generate or update a changelog file or not.")]
     pub changesgenerate: bool,
     #[arg(
@@ -315,6 +288,11 @@ pub struct RoastScmArgs
                 work directory to exclude when generating the archive."
     )]
     pub exclude: Option<Vec<PathBuf>>,
+    #[arg(
+        long,
+        help = "Select only tags in this format using Rust crate regex AND remove unmatching tags. This is useful if a commit has multiple tags when `--revision` is not enough because of `git describe` behaviour described in <https://git-scm.com/docs/git-describe#_description>."
+    )]
+    pub match_tag: Option<String>,
     #[arg(
         long,
         help = "Revision or tag. It can also be a specific commit hash or branch. Supports <https://git-scm.com/docs/git-rev-parse.html#_specifying_revisions>."

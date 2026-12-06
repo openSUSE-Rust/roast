@@ -919,16 +919,21 @@ pub fn roast_scm_opts(
         debug!(?roast_scm_args);
         let workdir = if let Some(workdir) = custom_workdir {
             // NOTE: remember to clean this up regardless
-            workdir
+            workdir.canonicalize()?
         } else {
             let mut tmp_workdir = tempfile::TempDir::new()?;
             if !roast_scm_args.is_temporary {
                 tmp_workdir.disable_cleanup(true);
-                tmp_workdir.path().to_owned()
+                tmp_workdir.path().to_owned().canonicalize()?
             } else {
-                tmp_workdir.path().to_owned()
+                tmp_workdir.path().to_owned().canonicalize()?
             }
         };
+        if workdir == Path::new("/").to_path_buf() {
+            let msg = "Not performing operation. Potential removal of the root directory and filesystem contents";
+            error!(msg);
+            return Err(io::Error::new(io::ErrorKind::InvalidInput, msg));
+        }
 
         let revision = &roast_scm_args
             .revision

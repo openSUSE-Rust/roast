@@ -30,6 +30,9 @@
    <parameter name="git-repository-url">
       <description>Remote URL to the git repository.</description>
    </parameter>
+   <parameter name="match-tag">
+      <description>Select only tags in this format using Rust crate regex AND remove unmatching tags. This is useful if a commit has multiple tags when `--revision` is not enough because of `git describe` behaviour described in <https://git-scm.com/docs/git-describe#_description>.</description>
+  </parameter>
    <parameter name="revision">
       <description>Revision or tag. It can also be a specific commit hash.</description>
    </parameter>

@@ -289,7 +289,7 @@ fn git_clone2(
         }
     }
 
-    let remote_branch_name = format!("{}/{}", &default_remote_name, revision);
+    let remote_branch_name = format!("{}/{}", default_remote_name, revision);
 
     let find_branch_result = local_repository.find_branch(&remote_branch_name, branch_type);
     let resulting_git_object = match find_branch_result
@@ -596,7 +596,7 @@ fn changelog_details_generate(
     if !&bulk_commit_message.trim().is_empty()
     {
         info!("✍🏻 You can copy the changelog below:");
-        println!("{}", &bulk_commit_message);
+        println!("{}", bulk_commit_message);
     }
     else
     {
@@ -714,7 +714,7 @@ fn mut_commit_msg(commit: &Commit, bulk_commit_message: &mut String) -> io::Resu
     if !summary.trim().is_empty()
     {
         debug!("Commit summary: {}", summary);
-        let format_summary = format!("* {}", &summary);
+        let format_summary = format!("* {}", summary);
         bulk_commit_message.push_str(&format_summary);
         bulk_commit_message.push('\n');
     }
@@ -1142,7 +1142,7 @@ pub fn roast_scm_opts(
             }
             else
             {
-                format!("{}-{}", set_name, &final_revision_format)
+                format!("{}-{}", set_name, final_revision_format)
             }
         }
         else if let Some(set_version) = &roast_scm_args.set_version

@@ -9,7 +9,7 @@ use crate::{
     common::{Compression, SupportedFormat, UnsupportedFormat},
     consts::{BZ2_MIME, GZ_MIME, SUPPORTED_MIME_TYPES, TAR_MIME, XZ_MIME, ZST_MIME},
 };
-use git2::{Object, Tag};
+use git2::{Object};
 use glob::glob;
 use rayon::prelude::*;
 use std::{
@@ -187,10 +187,10 @@ pub fn process_globs(src: &Path) -> io::Result<PathBuf> {
 fn match_tag_names_by_re(
     repository: &mut git2::Repository,
     object: &Object,
-) -> io::Result<Vec<&str>> {
+) -> io::Result<Vec<String>> {
     let mut tag_candidates = Vec::new();
     let mut describe_options = git2::DescribeOptions::default();
-    let mut describe_format = git2::DescribeFormatOptions::new();
+    let describe_format = git2::DescribeFormatOptions::new();
     // NOTE:
     // USELESS PIECE OF SHIT `describe_options.max_candidates_tags(n_candidates);`
     describe_options.describe_tags();
@@ -203,27 +203,33 @@ fn match_tag_names_by_re(
             warn!(?err);
             io::Error::other(err)
         })?;
-        tag_candidates.push(&describe_string);
+        tag_candidates.push(describe_string.clone());
         repository.tag_delete(&describe_string);
     }
     if tag_candidates.is_empty() {
         return Err(io::Error::new(io::ErrorKind::NotFound, "no tag names to describe"));
     } else {
+        // NOTE: add back the tags cause whatever
+        tag_candidates
+            .iter()
+            .map(|tag_candidate| repository.tag_lightweight(tag_candidate, object, true));
         return Ok(tag_candidates);
     }
 }
 
-pub fn match_tag(repository: &mut git2::Repository, pattern: &str, object: &Object) -> io::Result<String> {
-
-    let re = regex::Regex::new(pattern)?;
+pub fn match_tag(
+    repository: &mut git2::Repository,
+    pattern: &str,
+    object: &Object,
+) -> io::Result<String> {
+    let re = regex::Regex::new(pattern).map_err(|err| {
+        error!(?err);
+        io::Error::new(io::ErrorKind::InvalidInput, err)
+    })?;
     let tag_names = match_tag_names_by_re(repository, object)?;
-    let mut matches = Vec::new();
-    let mut iter = tag_names.iter().filter(re.is_match);
-    while let Some(match_) = iter.next() {
-        matches.push(match_)
+    let needle = tag_names.iter().find(|&x| re.is_match(x));
+    match needle {
+        Some(found) => Ok(found.to_string()),
+        None => Err(io::Error::new(io::ErrorKind::NotFound, "no tags matched from regex")),
     }
-    if matches.is_empty() {
-        return Err(io::Error::new(io::ErrorKind::NotFound, "no tags matched from regex"));
-    }
-    Ok(matches)
 }

@@ -4,8 +4,6 @@ version = "10.1.0"
 edition = "2024"
 license = "MPL-2.0"
 repository = "https://codeberg.org/Rusty-Geckos/roast"
-homepage = "https://codeberg.org/Rusty-Geckos/roast"
-readme = true
 
 [workspace]
 members = ["libroast", "roast-cli"]

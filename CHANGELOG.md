@@ -2,6 +2,66 @@
 
 All notable changes to this project will be documented in this file.
 
+## [10.2.1] - 2026-12-06
+
+### Bug Fixes
+
+- Prevent `/` as custom workdir. [4e0bc8b](https://codeberg.org/Rusty-Geckos/roast/commit/4e0bc8b2db7559ecd174a0aa4ef2842401d51be5)
+- Ensure that the workdir is deleted [f323480](https://codeberg.org/Rusty-Geckos/roast/commit/f323480db1c40ff608f9022ed571fcf7acf5aa92)
+
+### Miscellaneous Tasks
+
+- Spit out the list of removed tags [1e3433d](https://codeberg.org/Rusty-Geckos/roast/commit/1e3433daf94326226dfc4ac40d7ba9c819ae96c7)
+
+## [10.2.0] - 2026-12-06
+
+### Bug Fixes
+
+- Clone option value [b8d3862](https://codeberg.org/Rusty-Geckos/roast/commit/b8d3862ed1f81c77ac1bff4e7ffa6e5995cfe9ed)
+- Return statement should be () [b489b36](https://codeberg.org/Rusty-Geckos/roast/commit/b489b36ed2c5776c6f3e60d473310f2d15978757)
+
+### Continuous Integrations
+
+- Split into separate files for parallel jobs [4dde292](https://codeberg.org/Rusty-Geckos/roast/commit/4dde292aed69192ebc6d157b6bab024aea152360)
+- Split to parallel jobs [fdf462d](https://codeberg.org/Rusty-Geckos/roast/commit/fdf462dd6dc41f1cbdf10c4c30154e9146c2ca99)
+
+### Dependencies
+
+- Update all deps and lockfile [d92a37b](https://codeberg.org/Rusty-Geckos/roast/commit/d92a37ba2d16e133e45a37d25ed3784db4453bef)
+
+### Documentation
+
+- Update service file [5fe7b50](https://codeberg.org/Rusty-Geckos/roast/commit/5fe7b50a6cf9625080e422713a963785a9f1690d)
+- Improve grammar and fix broken sentences [4de4386](https://codeberg.org/Rusty-Geckos/roast/commit/4de4386cac7e6d5b372dc733e191dd3bfe913360)
+- Add Quick Start [098dc22](https://codeberg.org/Rusty-Geckos/roast/commit/098dc228d2515b1109c9e3ad4d126de93eada8b3)
+- Add compression ratios [7c50187](https://codeberg.org/Rusty-Geckos/roast/commit/7c50187c2f0c32a64be626611750223e40dbb820)
+
+### Features
+
+- Implement match-tag [1ef013d](https://codeberg.org/Rusty-Geckos/roast/commit/1ef013dde10064f8b9fc782cd5b7d7f40ebc3c20)
+- Write and read from roast_scm.info. only obs feature. [0c6eba1](https://codeberg.org/Rusty-Geckos/roast/commit/0c6eba17aa73dc0c041b4607a83a2dc3b330406e)
+
+### Improvements
+
+- Ensure that the greatest number of changes is used for the changelog generation [34de4cc](https://codeberg.org/Rusty-Geckos/roast/commit/34de4cc813fea90fdf8f61b630a5142ac125189d)
+- This are cli tools, they should return exit code 1 if they fail [deba3a1](https://codeberg.org/Rusty-Geckos/roast/commit/deba3a1aec33b5819aaf6941c0c5e1b06bde3385)
+
+### Miscellaneous Tasks
+
+- Bump release to v10.2.0 [c7c9d43](https://codeberg.org/Rusty-Geckos/roast/commit/c7c9d43ae7a9afc54cfbc0713c3cb2c7c212d624)
+- Cleanup manifest files [bb952f2](https://codeberg.org/Rusty-Geckos/roast/commit/bb952f26a4a37e78eb1ae4364921a42bbdb81e04)
+- Add funtions to remove unmatching tags [2f8c2f3](https://codeberg.org/Rusty-Geckos/roast/commit/2f8c2f34028820a61547c3b58e5596e8b6bee3e0)
+- Add vendor* to gitignore [701f9f8](https://codeberg.org/Rusty-Geckos/roast/commit/701f9f802487f362e6bed0e7f7679a578b5ad701)
+
+### Refactor
+
+- Try getting the number of commits by ranges [e0a93a8](https://codeberg.org/Rusty-Geckos/roast/commit/e0a93a890c2a93df291dbb284b13f85ede6f9469)
+- Ensure that it's in the same outdir. [28e6380](https://codeberg.org/Rusty-Geckos/roast/commit/28e6380bb95140a608a249a716b4a84d52a9b1c0)
+
+### Styling
+
+- Run cargo +nightly format [ce5048e](https://codeberg.org/Rusty-Geckos/roast/commit/ce5048e01a07e5b68d644b00686060a291fd5a1f)
+
 ## [10.1.0] - 2025-10-04
 
 ### Bug Fixes
@@ -12,6 +72,7 @@ All notable changes to this project will be documented in this file.
 
 ### Miscellaneous Tasks
 
+- Bump version to v10.1.0 [d9506e8](https://codeberg.org/Rusty-Geckos/roast/commit/d9506e8c88c2364df4a4cf93727f565877fe03f2)
 - Add .vscode/ to .gitignore [19656ec](https://codeberg.org/Rusty-Geckos/roast/commit/19656ec73bc517ddd594d9d8278d1eaa2f80a603)
 
 ### Other

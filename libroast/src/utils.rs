@@ -204,7 +204,11 @@ pub fn find_unmatching_tags(
     Ok(tag_matches)
 }
 
-pub fn remove_unmatching_tags(local_repository: &Repository, pattern: &str) -> io::Result<()> {
+/// Remove tags that aren't in the match pattern. Returns the list of tags removed if successful
+pub fn remove_unmatching_tags(
+    local_repository: &Repository,
+    pattern: &str,
+) -> io::Result<Vec<String>> {
     let to_remove_tags = find_unmatching_tags(local_repository, pattern)?;
     to_remove_tags.iter().try_for_each(|tag| -> io::Result<()> {
         local_repository.tag_delete(tag).map_err(|err| {
@@ -213,5 +217,5 @@ pub fn remove_unmatching_tags(local_repository: &Repository, pattern: &str) -> i
         })?;
         Ok(())
     })?;
-    Ok(())
+    Ok(to_remove_tags)
 }

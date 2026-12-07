@@ -66,9 +66,10 @@ fn remote_checkout_branch<'a>(
         io::Error::other(err)
     })?;
     let branch_obj = branch_commit.as_object();
-    let Some(branch_shortname) = branch_ref.shorthand() else {
-        return Err(io::Error::other("No shortname or fullname found!"));
-    };
+    let branch_shortname = branch_ref.shorthand().map_err(|err| {
+        error!(?err);
+        io::Error::other(err)
+    })?;
 
     let refremote_path = format!("ref/remotes/{}/", remote_name);
     // NOTE: The branch ref will look like `refs/remotes/<name of remote>/<name of
@@ -142,8 +143,9 @@ fn update_repo_from_ref<'a>(
         })?;
 
         match reference {
-            Some(gitref) => local_repository.set_head(gitref.name().ok_or_else(|| {
-                io::Error::new(io::ErrorKind::InvalidInput, "No reference name found.")
+            Some(gitref) => local_repository.set_head(gitref.name().map_err(|err| {
+                error!(?err);
+                io::Error::new(io::ErrorKind::InvalidInput, err)
             })?),
             None => local_repository.set_head_detached(object.id()),
         }
@@ -228,13 +230,16 @@ fn git_clone2(
             error!(?err);
             io::Error::other(err)
         })?;
-        let Some(entry_name) = entry.name() else {
-            return Err(io::Error::other("No valid entry name!"));
-        };
 
-        let Some(entry_value) = entry.value() else {
-            return Err(io::Error::other("No valid entry value!"));
-        };
+        let entry_name = entry.name().map_err(|err| {
+            error!(?err);
+            io::Error::other(err)
+        })?;
+
+        let entry_value = entry.value().map_err(|err| {
+            error!(?err);
+            io::Error::other(err)
+        })?;
 
         debug!(?entry_name, ?entry_value);
 
@@ -602,12 +607,17 @@ fn mutate_bulk_commit_message_string(
 fn mut_commit_msg(commit: &Commit, bulk_commit_message: &mut String) -> io::Result<()> {
     let hash = commit.id().to_string();
     debug!("Commit hash: {}", hash);
-    let summary = commit.summary().unwrap_or_default();
-    if !summary.trim().is_empty() {
-        debug!("Commit summary: {}", summary);
-        let format_summary = format!("* {}", summary);
-        bulk_commit_message.push_str(&format_summary);
-        bulk_commit_message.push('\n');
+    let summary = commit.summary().map_err(|err| {
+        error!(?err);
+        io::Error::other(err)
+    })?;
+    if let Some(summary) = summary {
+        if !summary.trim().is_empty() {
+            debug!("Commit summary: {}", summary);
+            let format_summary = format!("* {}", summary);
+            bulk_commit_message.push_str(&format_summary);
+            bulk_commit_message.push('\n');
+        }
     }
     Ok(())
 }

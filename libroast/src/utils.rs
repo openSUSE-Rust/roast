@@ -200,7 +200,7 @@ pub fn find_unmatching_tags(
     let tag_names = tag_names.iter();
     let tag_names = tag_names.flatten();
     let tag_matches: Vec<String> =
-        tag_names.filter(|x| !re.is_match(x)).map(|x| x.into()).collect();
+        tag_names.flatten().filter(|x| !re.is_match(x)).map(|x| x.into()).collect();
     Ok(tag_matches)
 }
 

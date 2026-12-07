@@ -12,6 +12,29 @@ resolver = "2"
 
 [workspace.dependencies]
 clap = "^4"
+terminfo = "0.9"
+tempfile = "3"
+tracing = { version = "0.1", features = [
+        "max_level_trace",
+        "release_max_level_debug",
+] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+flate2 = { version = "1.0" }
+infer = "0.22"
+tar = "0.4"
+xz2 = "0.1"
+zstd = { version = "0.14", features = ["pkg-config", "zstdmt"] }
+bzip2 = { version = "0.5" }
+glob = "0.3"
+rayon = "1.12"
+git2 = { version = "0.21", features = ["https"] }
+url = "2.5"
+regex = "1.13"
+hifitime = "4.3"
+clap_complete = "^4"
+hex-literal = "1"
+sha3 = { version = "0.12" }
+test-log = { version = "^0.2", features = ["trace"] }
 
 [workspace.lints.rust]
 warnings = "deny"

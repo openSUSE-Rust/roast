@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [11.0.0] - 2026-12-07
+
+### Miscellaneous Tasks
+
+- Bump to version 11.0.0 [6a3b3ca](https://codeberg.org/Rusty-Geckos/roast/commit/6a3b3cad634f7b54402a09ec22012862b6651a42)
+- Update tests [14e73b7](https://codeberg.org/Rusty-Geckos/roast/commit/14e73b7e8a1000a626a9e95331d19904068c49f3)
+- Handle empty patterns [49ce281](https://codeberg.org/Rusty-Geckos/roast/commit/49ce281584331bf83aefc003067392dac0025d3e)
+- Handle new function signatures [049bfbe](https://codeberg.org/Rusty-Geckos/roast/commit/049bfbe83c02e5560ad2db90b3cdc36c23854ccd)
+- Add rust-toolchain.toml [bdfd8f1](https://codeberg.org/Rusty-Geckos/roast/commit/bdfd8f193e3c044030425e9a1b1349f22582028d)
+- Cleanup manifest files and put all dependencies in workspace manifest [03e6dbb](https://codeberg.org/Rusty-Geckos/roast/commit/03e6dbb3a34f8ee60ad02596e347fd781df4e28a)
+
 ## [10.2.1] - 2026-12-06
 
 ### Bug Fixes
@@ -11,6 +22,7 @@ All notable changes to this project will be documented in this file.
 
 ### Miscellaneous Tasks
 
+- Bump to v10.2.1 [94bb39d](https://codeberg.org/Rusty-Geckos/roast/commit/94bb39d3a8309feaba92c67ca7fe3a6aef4b229a)
 - Spit out the list of removed tags [1e3433d](https://codeberg.org/Rusty-Geckos/roast/commit/1e3433daf94326226dfc4ac40d7ba9c819ae96c7)
 
 ## [10.2.0] - 2026-12-06

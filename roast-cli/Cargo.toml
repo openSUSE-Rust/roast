@@ -13,7 +13,7 @@ tracing-subscriber = { workspace = true }
 terminfo = { workspace = true }
 tempfile = { workspace = true }
 clap = { workspace = true, features = ["help", "derive", "wrap_help"] }
-libroast = { version = "10.2", path = "../libroast" }
+libroast = { version = "11", path = "../libroast" }
 
 [features]
 obs = ["libroast/obs"]
